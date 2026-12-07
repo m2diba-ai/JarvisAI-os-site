@@ -24,7 +24,7 @@ navMobile.querySelectorAll("a").forEach(a =>
     stars = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      r: Math.random() * 1.1 + 0.2,
+      r: Math.random() * 1.4 + 0.6,
       phase: Math.random() * Math.PI * 2,
       speed: Math.random() * 0.015 + 0.005,
     }));
