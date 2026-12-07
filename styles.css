@@ -441,7 +441,7 @@ h2{
   display: inline-block;
   width: 8px;
   height: 16px;
-  background: var(--ring-light);
+  background: var(--ring-mid);
   margin-left: 2px;
   vertical-align: middle;
   animation: blink 0.9s step-end infinite;
