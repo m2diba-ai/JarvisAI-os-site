@@ -17,6 +17,7 @@
   --ring-light: #9BDEFF;
   --ring-mid:   #2B7BE4;
   --ring-deep:  #2F6FEF;
+  --icon-blue:  #1D4ED8;
   --accent-grad: linear-gradient(135deg, var(--ring-light), var(--ring-deep));
 
   --radius-sm: 10px;
@@ -538,7 +539,7 @@ h2{
 .os-icon{
   width: 36px;
   height: 36px;
-  color: var(--ring-mid);
+  color: var(--icon-blue);
   margin: 0 auto 16px;
 }
 
@@ -587,7 +588,7 @@ h2{
   width: 52px;
   height: 52px;
   min-width: 52px;
-  color: var(--ring-mid);
+  color: var(--icon-blue);
 }
 
 .driveos-text .label-tag{ margin-bottom: 8px; }
@@ -941,7 +942,7 @@ body.chat-page #stars{ display: none; }
 .jarvis-nav-group{ display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
 
 .jarvis-upgrade-btn{ color: var(--ring-deep); }
-.jarvis-upgrade-btn svg{ color: var(--ring-mid); }
+.jarvis-upgrade-btn svg{ color: var(--icon-blue); }
 
 .jarvis-history-label{
   margin: 14px 10px 4px;
