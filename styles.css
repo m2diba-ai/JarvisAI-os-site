@@ -18,7 +18,7 @@
   --ring-mid:   #2B7BE4;
   --ring-deep:  #2F6FEF;
   --icon-blue:  #1D4ED8;
-  --accent-grad: linear-gradient(135deg, var(--ring-light), var(--ring-deep));
+  --accent-grad: linear-gradient(135deg, #3B82F6, #1D4ED8);
 
   --radius-sm: 10px;
   --radius-md: 16px;
@@ -204,8 +204,8 @@ h2{
 
 .btn-primary{
   background: var(--accent-grad);
-  color: #041022;
-  box-shadow: 0 8px 24px rgba(47,111,239,0.35);
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(29,78,216,0.28);
 }
 
 .btn-primary:hover{ opacity: 0.92; }
@@ -307,8 +307,23 @@ h2{
 
 .hero-logo{
   width: min(360px, 70vw);
-  margin: 8px auto 4px;
+  margin: 8px auto 30px;
+  text-align: center;
 }
+
+.hero-logo-ring{ display: block; width: 30%; margin: 0 auto 6px; }
+
+.hero-wordmark{
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(46px, 9vw, 76px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+}
+.hero-wordmark .wm-ai{ color: #1D4ED8; font-weight: 600; margin-left: 0.1em; }
+.hero-wordmark .wm-os{ font-size: 0.3em; font-weight: 500; letter-spacing: 0; margin-left: 0.12em; color: var(--text); }
 
 .hero h1{
   font-family: var(--font-display);
@@ -1019,7 +1034,7 @@ body.chat-page #stars{ display: none; }
   width: 26px; height: 26px;
   border-radius: 50%;
   background: var(--accent-grad);
-  color: #041022;
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1314,7 +1329,7 @@ body.chat-page #stars{ display: none; }
   width: 32px; height: 32px;
   border-radius: 50%;
   background: var(--accent-grad);
-  color: #041022;
+  color: #FFFFFF;
   border: none;
   display: flex;
   align-items: center;
