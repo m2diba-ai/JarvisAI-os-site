@@ -465,6 +465,8 @@ h2{
   margin-top: 36px;
 }
 
+.feature-grid.grid-3{ grid-template-columns: repeat(3, 1fr); }
+
 .feature-card{
   background: var(--bg-panel);
   padding: 26px 22px;
@@ -873,7 +875,7 @@ h2{
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 860px){
-  .feature-grid{ grid-template-columns: repeat(2, 1fr); }
+  .feature-grid, .feature-grid.grid-3{ grid-template-columns: repeat(2, 1fr); }
   .steps{ grid-template-columns: 1fr; }
   .download-grid{ grid-template-columns: 1fr; }
   .pricing-grid{ grid-template-columns: 1fr; }
@@ -884,7 +886,7 @@ h2{
   .nav-links{ display: none; }
   .nav-inner .btn-small{ display: none; }
   .nav-toggle{ display: flex; }
-  .feature-grid{ grid-template-columns: 1fr; }
+  .feature-grid, .feature-grid.grid-3{ grid-template-columns: 1fr; }
   .hero{ padding-top: 120px; }
 }
 

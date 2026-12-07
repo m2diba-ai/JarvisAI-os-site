@@ -117,7 +117,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="label-tag">ONLY ON YOUR PC</div>
     <h2>What a chat app in a browser tab can't do.</h2>
 
-    <div class="feature-grid" id="onlyGrid"></div>
+    <div class="feature-grid grid-3" id="onlyGrid"></div>
   </div>
 </section>
 
@@ -254,6 +254,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       { role: "user", text: "Hey Jarvis, open Chrome" },
       { role: "reply", text: "Opening Google Chrome." },
     ],
+    [
+      { role: "user", text: "Hey Jarvis, email mom that I love her" },
+      { role: "reply", text: "Drafted \u201cHi Mom, I just wanted to tell you that I love you.\u201d Send it?" },
+    ],
   ];
 
   let scenarioIndex = 0;
@@ -325,6 +329,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     ["Voice routines", "Save a chain like \u201cmorning routine\u201d \u2014 time, weather, calendar \u2014 and run it with one phrase."],
     ["Edits your photos in place", "Resize, crop or touch up images on your disk, or drive real Photoshop on Windows and macOS."],
     ["Launches your projects", "\u201cRun my project\u201d opens and starts your code. Screen recording with a summary is built in too."],
+    ["Writes your emails", "\u201cEmail mom that I love her\u201d becomes a real email \u2014 greeting, your words, your name \u2014 sent to her saved address once you approve it."],
   ];
 
   const render = (id, list) => {
