@@ -26,7 +26,7 @@ navMobile.querySelectorAll("a").forEach(a =>
       y: Math.random() * canvas.height,
       r: Math.random() * 1.4 + 0.6,
       phase: Math.random() * Math.PI * 2,
-      speed: Math.random() * 0.015 + 0.005,
+      speed: Math.random() * 0.022 + 0.008,
     }));
   }
 
