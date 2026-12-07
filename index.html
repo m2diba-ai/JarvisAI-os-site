@@ -111,6 +111,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<section id="only-jarvis" class="features-section">
+  <div class="section-inner">
+    <div class="label-tag">ONLY ON YOUR PC</div>
+    <h2>What a chat app in a browser tab can't do.</h2>
+
+    <div class="feature-grid" id="onlyGrid"></div>
+  </div>
+</section>
+
 <section id="how" class="how-section">
   <div class="section-inner">
     <div class="label-tag">HOW IT WORKS</div>
@@ -297,7 +306,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   const items = [
     ["Wake-word activation", "Say \u201cHey Jarvis\u201d and it's listening. No clicking, no waking a screen."],
-    ["Natural-language skills", "18+ built-in abilities \u2014 files, apps, web, weather, and more \u2014 routed automatically from what you say."],
+    ["Natural-language skills", "40+ built-in abilities \u2014 files, apps, web, weather, and more \u2014 routed automatically from what you say."],
     ["Persistent memory", "Remembers facts about you, scoped to your account, so you never repeat yourself."],
     ["Full conversation history", "Every exchange is saved and fed back as context, so it follows along, not just responds."],
     ["Permission-gated actions", "Anything sensitive \u2014 shutting down, running a terminal command \u2014 asks first, every time."],
@@ -306,14 +315,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     ["Cross-platform", "Runs on macOS, Windows, and Linux from the same codebase."],
   ];
 
-  const grid = document.getElementById("featureGrid");
-  grid.innerHTML = items.map(([title, desc]) => `
+  const onlyItems = [
+    ["Always listening, fully hands-free", "No app to open, no button to hold. Say \u201cHey Jarvis\u201d from across the room, and cut in mid-reply."],
+    ["Runs your actual computer", "Opens apps, plays and skips music, toggles gaming mode, shuts down or restarts \u2014 on the machine in front of you."],
+    ["Searches your own drive", "\u201cFind my resume\u201d looks through the files on your disk. Nothing to upload first."],
+    ["Knows how your PC is doing", "Live CPU, RAM, temperature and battery, plus any background services that have failed."],
+    ["Speaks up on its own", "Reminders are said out loud when they're due, and a spoken briefing greets you at startup."],
+    ["Voice routines", "Save a chain like \u201cmorning routine\u201d \u2014 time, weather, calendar \u2014 and run it with one phrase."],
+    ["Edits your photos in place", "Resize, crop or touch up images on your disk, or drive real Photoshop on Windows and macOS."],
+    ["Launches your projects", "\u201cRun my project\u201d opens and starts your code. Screen recording with a summary is built in too."],
+  ];
+
+  const render = (id, list) => {
+    document.getElementById(id).innerHTML = list.map(([title, desc]) => `
     <div class="feature-card">
       <div class="feature-icon">${iconRing}</div>
       <h3>${title}</h3>
       <p>${desc}</p>
     </div>
   `).join("");
+  };
+  render("featureGrid", items);
+  render("onlyGrid", onlyItems);
 })();
 
 // (download section is now static cards - no tab-switching or
