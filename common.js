@@ -36,7 +36,7 @@ navMobile.querySelectorAll("a").forEach(a =>
       const twinkle = 0.5 + 0.5 * Math.sin(t * s.speed + s.phase);
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(47, 111, 239, ${0.06 + twinkle * 0.14})`;
+      ctx.fillStyle = `rgba(29, 78, 216, ${0.10 + twinkle * 0.22})`;
       ctx.fill();
     }
     requestAnimationFrame(draw);
