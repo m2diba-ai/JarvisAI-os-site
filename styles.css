@@ -268,8 +268,8 @@ h2{
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--ring-light);
-  box-shadow: 0 0 12px var(--ring-light);
+  background: var(--ring-mid);
+  box-shadow: 0 0 10px rgba(29,78,216,0.45);
 }
 
 @keyframes spin{
