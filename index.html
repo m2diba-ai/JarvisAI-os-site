@@ -181,10 +181,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="whats-new">
       <div class="whats-new-head">
-        <span class="whats-new-version">v1.0.7</span>
+        <span class="whats-new-version" id="whats-new-version">v1.0.7</span>
         <h3>What&rsquo;s new</h3>
       </div>
-      <ul>
+      <ul id="whats-new-list">
         <li><strong>Private wake word.</strong> &ldquo;Hey Jarvis&rdquo; is now recognised on your own computer &mdash; nothing you say is sent anywhere until you call it.</li>
         <li><strong>Emails that read like you wrote them.</strong> &ldquo;Email mom that I love her&rdquo; becomes a proper email to her saved address, shown to you before it&rsquo;s sent.</li>
         <li><strong>Built-in photo editor.</strong> Resize, crop, rotate or touch up images on your disk by asking.</li>
@@ -376,6 +376,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 // it's set once, when a release stops being a draft - so fetching the
 // release list and picking the newest published_at is what's actually
 // reliable here.
+// "What's new": the newest release's version and notes (its body,
+// written from RELEASE_NOTES.md by the build). Lines like
+// "- **Title.** text" become list items. If a release has no notes,
+// the hand-written list in the HTML stays.
+function showWhatsNew(release) {
+  if (!release || !release.body) return;
+  const escape = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const items = release.body
+    .split(/\r?\n/)
+    .filter((line) => /^\s*[-*]\s+/.test(line))
+    .map((line) => escape(line.replace(/^\s*[-*]\s+/, "")).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>"));
+  if (!items.length) return;
+  document.getElementById("whats-new-list").innerHTML = items.map((i) => `<li>${i}</li>`).join("");
+  const tag = release.tag_name || release.name || "";
+  document.getElementById("whats-new-version").textContent = tag.startsWith("v") ? tag : `v${tag}`;
+}
+
 (async function resolveLatestDownloadLinks() {
   const links = document.querySelectorAll(".download-btn[data-asset]");
   if (!links.length) return;
@@ -388,6 +405,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const published = releases
       .filter((r) => !r.draft && !r.prerelease)
       .sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+
+    showWhatsNew(published[0]);
 
     // Each button takes the newest release that actually has its file.
     // A release whose build failed on one platform (v1.0.5 shipped with
