@@ -372,14 +372,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (!response.ok) return;
     const releases = await response.json();
 
-    const latest = releases
+    const published = releases
       .filter((r) => !r.draft && !r.prerelease)
-      .sort((a, b) => new Date(b.published_at) - new Date(a.published_at))[0];
-    if (!latest) return;
+      .sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
 
+    // Each button takes the newest release that actually has its file.
+    // A release whose build failed on one platform (v1.0.5 shipped with
+    // no Linux files) would otherwise leave that platform's button
+    // pointing at a file that doesn't exist.
     links.forEach((link) => {
-      const asset = latest.assets.find((a) => a.name === link.dataset.asset);
-      if (asset) link.href = asset.browser_download_url;
+      for (const release of published) {
+        const asset = release.assets.find((a) => a.name === link.dataset.asset);
+        if (asset) {
+          link.href = asset.browser_download_url;
+          break;
+        }
+      }
     });
   } catch (err) {
     // Offline, GitHub API down/rate-limited, etc. - the hrefs already
